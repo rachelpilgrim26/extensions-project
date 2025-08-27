@@ -1,12 +1,21 @@
+import { useState } from "react";
+import { extensionsSeed } from "../data.js";
 import Card from "../components/Card.jsx";
 
-export default function Home({
-  items: list,
-  currentFilter: filter,
-  setCurrentFilter: setFilter,
-  onToggleById: toggle,
-  onRemoveById: remove,
-}) {
+export default function Home() {
+  const [list, setList] = useState(extensionsSeed);
+  const [filter, setFilter] = useState("all");
+
+  const toggle = (id, isActive) => {
+    setList((prevList) =>
+      prevList.map((item) => (item.id === id ? { ...item, isActive } : item))
+    );
+  };
+
+  const remove = (id) => {
+    setList((prevList) => prevList.filter((item) => item.id !== id));
+  };
+
   const shown = list.filter((item) => {
     if (filter === "active") return item.isActive === true;
     if (filter === "inactive") return item.isActive === false;

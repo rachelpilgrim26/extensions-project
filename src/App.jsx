@@ -1,28 +1,15 @@
-import React, { useState } from "react";
+import { Routes, Route, Link } from "react-router-dom";
 import Home from "./pages/Home.jsx";
-import { extensionsSeed } from "./data.js";
+import "./App.css";
 
-export default function App() {
-  const [list, setList] = useState(extensionsSeed);
-  const [filter, setFilter] = useState("all");
-
-  const toggle = (id, isActive) => {
-    setList((prevList) =>
-      prevList.map((item) => (item.id === id ? { ...item, isActive } : item))
-    );
-  };
-
-  const remove = (id) => {
-    setList((prevList) => prevList.filter((item) => item.id !== id));
-  };
-
+function App() {
   return (
-    <Home
-      items={list}
-      currentFilter={filter}
-      setCurrentFilter={setFilter}
-      onToggleById={toggle}
-      onRemoveById={remove}
-    />
+    <div>
+      <Routes>
+        <Route path="/" element={<Home />} />
+      </Routes>
+    </div>
   );
 }
+
+export default App;
